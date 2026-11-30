@@ -42,13 +42,15 @@ git clone https://github.com/MS-mikeo/QuotaRecon.git
 cd ~/QuotaRecon
 ```
 
+> **Seeing `fatal: destination path 'QuotaRecon' already exists`?** You
+> already have a copy from an earlier session. You don't need to clone
+> again. Follow [Updating QuotaRecon](#updating-quotarecon) instead.
+
 Check that it works:
 
 ```powershell
 ./Invoke-QuotaRecon.ps1 -Version
 ```
-
-To update later, run `cd ~/QuotaRecon; git pull`.
 
 The first time you do a real run (step 4), the script notices that
 `ImportExcel` is missing and asks:
@@ -176,6 +178,37 @@ workbook there if you want to get it later from the portal
 Copy-Item ~/QuotaRecon/output/QuotaRecon-*.xlsx ~/clouddrive/
 ```
 
+## Updating QuotaRecon
+
+If you cloned QuotaRecon in an earlier session (mounted storage keeps
+it), get the latest version with:
+
+```powershell
+cd ~/QuotaRecon
+git pull
+./Invoke-QuotaRecon.ps1 -Version
+```
+
+The version number should match the top entry in the
+[CHANGELOG](../CHANGELOG.md). Your uploaded CSVs in `~` and your
+workbooks in `output/` aren't touched.
+
+**If `git pull` fails** (usually because a file in the folder was changed
+locally), set the old copy aside and start fresh. Nothing is deleted:
+
+```powershell
+cd ~
+Rename-Item ~/QuotaRecon QuotaRecon-old
+git clone https://github.com/MS-mikeo/QuotaRecon.git
+```
+
+Your old workbooks are still in `~/QuotaRecon-old/output/`. When you
+don't need them anymore, remove the old copy with
+`Remove-Item ~/QuotaRecon-old -Recurse -Force`.
+
+> `rmdir` won't work here because it only removes empty folders. Use
+> `Rename-Item` (above) or `Remove-Item -Recurse -Force`.
+
 ## Things to know
 
 - **20-minute idle timeout.** Cloud Shell ends sessions after 20 minutes
@@ -185,9 +218,16 @@ Copy-Item ~/QuotaRecon/output/QuotaRecon-*.xlsx ~/clouddrive/
   use an `-Only…` switch, or run QuotaRecon on your own PC.
 - **Ephemeral sessions lose everything** when you close the tab:
   `ImportExcel`, the repo, and your workbooks. Download the workbook first.
-- **Column widths.** Cloud Shell runs on Linux. If `ImportExcel` warns
-  that it can't auto-size columns, the workbook is still fine. You'll just
-  need to widen the columns in Excel yourself.
+- **`WARNING: ImportExcel Module Cannot Autosize`.** You'll see this in
+  Cloud Shell because it runs on Linux. It's harmless: the workbook is
+  still complete, you'll just need to widen the columns in Excel. Ignore
+  the `apt-get` command the warning suggests, because Cloud Shell doesn't
+  allow installing system packages.
+- **Azure Government works the same way.** Open Cloud Shell from the
+  Government portal (<https://portal.azure.us>). The script detects the
+  cloud automatically and prints it near the top of the run, e.g.
+  `Azure cloud: AzureUSGovernment`. Use Government region names such as
+  `usgovvirginia` or `usgovarizona`.
 - **`-DiagnosticLog`** writes a `.log` next to the workbook. It contains
   subscription GUIDs, so redact it before you share it, and delete it when
   you're done.
@@ -208,3 +248,4 @@ Copy-Item ~/QuotaRecon/output/QuotaRecon-*.xlsx ~/clouddrive/
 | Download fails or says file not found | The path is case-sensitive and must be the full path. Copy it from the `Output` line or from `Get-ChildItem` (above). |
 | Subscription shows `(inaccessible: ...)` | Your account doesn't have `Reader` on that subscription, or the subscription is in a different tenant. Check the subscription ID or ask for access. |
 | Session closed during a long run | That's the idle timeout. Re-run with fewer subscriptions/regions, or run on your PC. |
+| `AudienceNotSupported ... https://management.azure.com/` (Azure Government) | You're on a version older than 1.9.1. Update (see [Updating QuotaRecon](#updating-quotarecon)) and run again. |

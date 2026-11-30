@@ -139,6 +139,8 @@ available.
   with conditional formatting. If it's missing, the script offers to
   install it for you (current user only, no admin needed).
 - Read access on every subscription in your list (`Reader` role is enough).
+- Works in public Azure and Azure Government. The script uses whichever
+  cloud you're signed in to.
 
 Install both modules in one line:
 
@@ -195,6 +197,18 @@ signed in, and the script offers to install `ImportExcel` on the first
 run. Setup, providing inputs (typed in or uploaded CSVs), and
 downloading the workbook to your PC are covered step by step in
 [docs/CLOUDSHELL.md](docs/CLOUDSHELL.md).
+
+### Updating to a new release
+
+Run `./Invoke-QuotaRecon.ps1 -Version` and compare the number with the
+top of [CHANGELOG.md](CHANGELOG.md). To update:
+
+- **ZIP:** download and extract the new ZIP into a new folder, then copy
+  your `templates/*.local.csv` files across from the old folder.
+- **git clone (PC or Cloud Shell):** `cd` into the `QuotaRecon` folder and
+  run `git pull`. In Cloud Shell, see
+  [Updating QuotaRecon](docs/CLOUDSHELL.md#updating-quotarecon) if the
+  pull fails.
 
 ---
 

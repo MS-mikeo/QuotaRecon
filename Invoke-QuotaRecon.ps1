@@ -272,7 +272,7 @@ $ErrorActionPreference = 'Stop'
 # ---------- Version ----------------------------------------------------
 # Bump on every behavioural change. Printed at the top of every run and
 # shown by -Version. SemVer: MAJOR.MINOR.PATCH.
-$script:QRVersion = '1.9.0'
+$script:QRVersion = '1.9.1'
 
 if ($Version) {
     Write-Host ("QuotaRecon v{0}" -f $script:QRVersion)
@@ -304,9 +304,12 @@ if (-not (Get-Module -ListAvailable -Name Az.Accounts)) {
 Import-Module Az.Accounts -ErrorAction Stop | Out-Null
 Assert-QRExcelModule
 
-if (-not (Get-AzContext -ErrorAction SilentlyContinue)) {
+$azContext = Get-AzContext -ErrorAction SilentlyContinue
+if (-not $azContext) {
     throw "No Az context. Run Connect-AzAccount before invoking QuotaRecon."
 }
+$azCloudName = if ($azContext.Environment -and $azContext.Environment.Name) { $azContext.Environment.Name } else { 'AzureCloud' }
+Write-Host ("[QuotaRecon] Azure cloud: {0} ({1})" -f $azCloudName, (Get-QRArmBase)) -ForegroundColor DarkCyan
 
 # ---------- Output path -------------------------------------------------
 if (-not $OutputPath) {

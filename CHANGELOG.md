@@ -13,6 +13,26 @@ available via:
 
 ---
 
+## [1.9.1] - 2026-11-30
+
+### Fixed
+
+- **Azure Government (and other sovereign clouds) now work.** The script
+  always talked to public Azure (`management.azure.com`), so in a
+  Government tenant, Cloud Shell refused to sign in with
+  `AudienceNotSupported`. It now uses the Azure endpoint of the cloud
+  you're signed in to, and prints that cloud at the start of every run
+  (e.g. `Azure cloud: AzureUSGovernment`).
+
+### Added
+
+- Cloud Shell guide: steps for updating an existing copy, a note on the
+  harmless `ImportExcel Module Cannot Autosize` warning, and Azure
+  Government notes. The README has a short "Updating to a new release"
+  section.
+
+---
+
 ## [1.9.0] - 2026-11-30
 
 ### Added
