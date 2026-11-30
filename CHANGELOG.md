@@ -13,6 +13,29 @@ available via:
 
 ---
 
+## [1.9.0] - 2026-11-30
+
+### Added
+
+- **Offers to install ImportExcel if it's missing.** If the module isn't
+  installed, the script now asks `Install it now ...? [Y/n]` and installs
+  it for your user only (no admin needed). Answer `n` and it stops with
+  the install command as before. Runs started with `-NonInteractive` skip
+  the question and stop with the same message.
+- **Azure Cloud Shell guide** — new [docs/CLOUDSHELL.md](docs/CLOUDSHELL.md)
+  with step-by-step instructions for running QuotaRecon in Cloud Shell
+  (setup, providing inputs, downloading the workbook, timeouts, cleanup).
+  Linked from the README.
+
+### Fixed
+
+- The script now builds its internal file paths (the `src/` helpers and
+  the default `output/` workbook path) without Windows-style backslashes,
+  so it doesn't depend on PowerShell translating them on Linux / Cloud
+  Shell.
+
+---
+
 ## [1.8.0] - 2026-11-11
 
 ### Added

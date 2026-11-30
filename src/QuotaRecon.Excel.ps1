@@ -5,7 +5,23 @@
 
 function Assert-QRExcelModule {
     if (-not (Get-Module -ListAvailable -Name ImportExcel)) {
-        throw "The ImportExcel module is required. Install with: Install-Module ImportExcel -Scope CurrentUser"
+        $installCmd = 'Install-Module ImportExcel -Scope CurrentUser -Force'
+        $missingMsg = "The ImportExcel module is required. Install with: $installCmd"
+        Write-Host "[QuotaRecon] The ImportExcel module (used to write the .xlsx workbook) isn't installed." -ForegroundColor Yellow
+
+        # Read-Host throws or hangs under -NonInteractive (CI, scheduled tasks), so fall back to the old error.
+        $nonInteractive = [Environment]::GetCommandLineArgs() | Where-Object { $_ -match '^-noni' }
+        if ($nonInteractive) { throw $missingMsg }
+
+        $answer = Read-Host 'Install it now from the PowerShell Gallery, for your user only? [Y/n]'
+        if ($answer -and $answer.Trim() -notmatch '^(y|yes)$') { throw $missingMsg }
+
+        Write-Host "[QuotaRecon] Installing ImportExcel (CurrentUser scope) ..." -ForegroundColor Cyan
+        try {
+            Install-Module ImportExcel -Scope CurrentUser -Repository PSGallery -Force -ErrorAction Stop
+        } catch {
+            throw "Could not install ImportExcel: $($_.Exception.Message) Install it manually with: $installCmd"
+        }
     }
     Import-Module ImportExcel -ErrorAction Stop | Out-Null
 }

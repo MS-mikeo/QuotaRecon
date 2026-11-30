@@ -22,6 +22,9 @@ and Azure SQL — across many subscriptions and regions, in one Excel workbook.*
 `-Include…` adds the service to a normal run; `-Only…` runs just that
 service (no SKU list needed) and can be combined with other `-Only…` switches.
 
+> ☁️ **Fastest way to run it:** use Azure Cloud Shell. There's nothing to
+> install locally. See the [Cloud Shell guide](docs/CLOUDSHELL.md).
+
 > **Current release:** see [CHANGELOG.md](CHANGELOG.md). Every run prints the
 > version at the top; `./Invoke-QuotaRecon.ps1 -Version` prints and exits.
 
@@ -133,7 +136,8 @@ available.
   `Get-AzSubscription` fallback in the subscription-name resolver. Sign in
   once with `Connect-AzAccount` before running.
 - **`ImportExcel` PowerShell module** — used to write the `.xlsx` workbook
-  with conditional formatting.
+  with conditional formatting. If it's missing, the script offers to
+  install it for you (current user only, no admin needed).
 - Read access on every subscription in your list (`Reader` role is enough).
 
 Install both modules in one line:
@@ -150,7 +154,7 @@ arguments through `cmd.exe` and break on `?` in URLs. It uses
 
 ## Get the script
 
-Two ways to get a local copy — pick whichever you're comfortable with.
+Three ways to run it — pick whichever you're comfortable with.
 
 ### Option A — Download the ZIP (no git required)
 
@@ -183,6 +187,14 @@ cd QuotaRecon
 ```
 
 New releases are just `git pull` away.
+
+### Option C — Azure Cloud Shell (nothing to install locally)
+
+Run it in your browser from <https://shell.azure.com>. You're already
+signed in, and the script offers to install `ImportExcel` on the first
+run. Setup, providing inputs (typed in or uploaded CSVs), and
+downloading the workbook to your PC are covered step by step in
+[docs/CLOUDSHELL.md](docs/CLOUDSHELL.md).
 
 ---
 
@@ -752,6 +764,8 @@ QuotaRecon/
 │   ├── Test-Syntax.ps1               # parse every ps1 as a smoke test
 │   ├── New-QRReferences.ps1          # regenerate the references/ CSVs
 │   └── Debug-SubName.ps1             # diagnose sub-name resolution issues
+├── docs/
+│   └── CLOUDSHELL.md                 # step-by-step Azure Cloud Shell guide
 ├── graphics/                         # README banner + screenshots
 ├── output/                           # workbooks and diagnostic logs (gitignored)
 ├── LICENSE

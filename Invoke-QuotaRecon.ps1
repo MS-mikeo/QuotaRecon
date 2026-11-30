@@ -161,7 +161,8 @@
         -OnlySqlQuota
 
 .NOTES
-    Requires: Az.Accounts + ImportExcel modules. Run Connect-AzAccount first.
+    Requires: Az.Accounts + ImportExcel modules (offers to install
+    ImportExcel if missing). Run Connect-AzAccount first.
     Version is tracked in $script:QRVersion below and printed at the top of
     every run so support tickets reference the exact build the user ran.
 #>
@@ -271,7 +272,7 @@ $ErrorActionPreference = 'Stop'
 # ---------- Version ----------------------------------------------------
 # Bump on every behavioural change. Printed at the top of every run and
 # shown by -Version. SemVer: MAJOR.MINOR.PATCH.
-$script:QRVersion = '1.8.0'
+$script:QRVersion = '1.9.0'
 
 if ($Version) {
     Write-Host ("QuotaRecon v{0}" -f $script:QRVersion)
@@ -283,18 +284,19 @@ Write-Host ("[QuotaRecon] v{0}" -f $script:QRVersion) -ForegroundColor Green
 
 # ---------- Load modules ------------------------------------------------
 $here = Split-Path -Parent $PSCommandPath
-. (Join-Path $here 'src\QuotaRecon.Auth.ps1')
-. (Join-Path $here 'src\QuotaRecon.Input.ps1')
-. (Join-Path $here 'src\QuotaRecon.Skus.ps1')
-. (Join-Path $here 'src\QuotaRecon.Quota.ps1')
-. (Join-Path $here 'src\QuotaRecon.Zones.ps1')
-. (Join-Path $here 'src\QuotaRecon.QuotaGroups.ps1')
-. (Join-Path $here 'src\QuotaRecon.Inventory.ps1')
-. (Join-Path $here 'src\QuotaRecon.ContainerApps.ps1')
-. (Join-Path $here 'src\QuotaRecon.CognitiveServices.ps1')
-. (Join-Path $here 'src\QuotaRecon.AppService.ps1')
-. (Join-Path $here 'src\QuotaRecon.Sql.ps1')
-. (Join-Path $here 'src\QuotaRecon.Excel.ps1')
+$srcDir = Join-Path $here 'src'
+. (Join-Path $srcDir 'QuotaRecon.Auth.ps1')
+. (Join-Path $srcDir 'QuotaRecon.Input.ps1')
+. (Join-Path $srcDir 'QuotaRecon.Skus.ps1')
+. (Join-Path $srcDir 'QuotaRecon.Quota.ps1')
+. (Join-Path $srcDir 'QuotaRecon.Zones.ps1')
+. (Join-Path $srcDir 'QuotaRecon.QuotaGroups.ps1')
+. (Join-Path $srcDir 'QuotaRecon.Inventory.ps1')
+. (Join-Path $srcDir 'QuotaRecon.ContainerApps.ps1')
+. (Join-Path $srcDir 'QuotaRecon.CognitiveServices.ps1')
+. (Join-Path $srcDir 'QuotaRecon.AppService.ps1')
+. (Join-Path $srcDir 'QuotaRecon.Sql.ps1')
+. (Join-Path $srcDir 'QuotaRecon.Excel.ps1')
 
 if (-not (Get-Module -ListAvailable -Name Az.Accounts)) {
     throw "Az.Accounts is required. Install with: Install-Module Az.Accounts -Scope CurrentUser"
@@ -309,7 +311,7 @@ if (-not (Get-AzContext -ErrorAction SilentlyContinue)) {
 # ---------- Output path -------------------------------------------------
 if (-not $OutputPath) {
     $stamp = (Get-Date).ToUniversalTime().ToString('yyyyMMdd-HHmmssZ')
-    $OutputPath = Join-Path $here "output\QuotaRecon-$stamp.xlsx"
+    $OutputPath = Join-Path (Join-Path $here 'output') "QuotaRecon-$stamp.xlsx"
 }
 $outDir = Split-Path -Parent $OutputPath
 if ($outDir -and -not (Test-Path -LiteralPath $outDir)) {
