@@ -3,7 +3,8 @@
 [Azure Cloud Shell](https://learn.microsoft.com/azure/cloud-shell/overview)
 is the quickest way to run QuotaRecon. There's nothing to install on your
 PC, you're already signed in to Azure, and `Az.Accounts` and `git` are
-already there. The one module Cloud Shell doesn't have, `ImportExcel`, the
+already there (don't install `Az.Accounts` yourself in Cloud Shell). The
+one module Cloud Shell doesn't have, `ImportExcel`, the
 script offers to install for you the first time you run it.
 
 ← Back to the main [README](../README.md)
@@ -249,3 +250,4 @@ don't need them anymore, remove the old copy with
 | Subscription shows `(inaccessible: ...)` | Your account doesn't have `Reader` on that subscription, or the subscription is in a different tenant. Check the subscription ID or ask for access. |
 | Session closed during a long run | That's the idle timeout. Re-run with fewer subscriptions/regions, or run on your PC. |
 | `AudienceNotSupported ... https://management.azure.com/` (Azure Government) | You're on a version older than 1.9.1. Update (see [Updating QuotaRecon](#updating-quotarecon)) and run again. |
+| `Could not load file or assembly 'Microsoft.Azure.PowerShell.AssemblyLoading' ... Assembly with same name is already loaded` | You're on a version older than 1.9.2. Update (see [Updating QuotaRecon](#updating-quotarecon)) and run again. |

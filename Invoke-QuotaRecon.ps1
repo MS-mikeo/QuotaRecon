@@ -272,7 +272,7 @@ $ErrorActionPreference = 'Stop'
 # ---------- Version ----------------------------------------------------
 # Bump on every behavioural change. Printed at the top of every run and
 # shown by -Version. SemVer: MAJOR.MINOR.PATCH.
-$script:QRVersion = '1.9.1'
+$script:QRVersion = '1.9.2'
 
 if ($Version) {
     Write-Host ("QuotaRecon v{0}" -f $script:QRVersion)
@@ -298,10 +298,15 @@ $srcDir = Join-Path $here 'src'
 . (Join-Path $srcDir 'QuotaRecon.Sql.ps1')
 . (Join-Path $srcDir 'QuotaRecon.Excel.ps1')
 
-if (-not (Get-Module -ListAvailable -Name Az.Accounts)) {
-    throw "Az.Accounts is required. Install with: Install-Module Az.Accounts -Scope CurrentUser"
+# Reuse Az.Accounts if it's already loaded (Cloud Shell pre-loads it to sign
+# you in). Importing again can pick a different installed version and fail
+# with "Assembly with same name is already loaded".
+if (-not (Get-Module -Name Az.Accounts)) {
+    if (-not (Get-Module -ListAvailable -Name Az.Accounts)) {
+        throw "Az.Accounts is required. Install with: Install-Module Az.Accounts -Scope CurrentUser"
+    }
+    Import-Module Az.Accounts -ErrorAction Stop | Out-Null
 }
-Import-Module Az.Accounts -ErrorAction Stop | Out-Null
 Assert-QRExcelModule
 
 $azContext = Get-AzContext -ErrorAction SilentlyContinue

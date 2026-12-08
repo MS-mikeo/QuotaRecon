@@ -13,6 +13,18 @@ available via:
 
 ---
 
+## [1.9.2] - 2026-12-08
+
+### Fixed
+
+- **Cloud Shell: `Assembly with same name is already loaded` on start-up.**
+  Cloud Shell already loads `Az.Accounts` to sign you in. If a different
+  version was also installed in your home folder, the script tried to
+  load that second copy and failed. It now reuses the copy that's already
+  loaded.
+
+---
+
 ## [1.9.1] - 2026-11-30
 
 ### Fixed
